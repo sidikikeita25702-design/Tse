@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MATHÉMATIK-MALI AI</title>
+<style>
+:root{
+  --bg:#fffaf0; --card:#ffffff; --text:#1d2a22; --muted:#5c6b62;
+  --green:#14b53a; --gold:#fcd116; --red:#ce1126; --line:#eadfc4;
+  --hero1:#0e7a2a; --hero2:#14b53a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101712; --card:#18221b; --text:#eef4ee; --muted:#a3b3a8; --line:#2a3a2e;
+    --hero1:#0b5a1f; --hero2:#0f8a2c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101712; --card:#18221b; --text:#eef4ee; --muted:#a3b3a8; --line:#2a3a2e;
+  --hero1:#0b5a1f; --hero2:#0f8a2c; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.flag{display:flex;height:8px}
+.flag span{flex:1}
+.flag .g{background:var(--green)} .flag .y{background:var(--gold)} .flag .r{background:var(--red)}
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:#fff;
+  padding:40px 20px 48px;text-align:center}
+.logo{display:inline-block;font-size:.8rem;letter-spacing:.14em;font-weight:700;
+  background:rgba(255,255,255,.16);padding:6px 14px;border-radius:99px}
+.hero h1{font-size:1.9rem;line-height:1.2;margin:18px auto 12px;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:0 auto 24px;max-width:36ch;opacity:.95}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;
+  background:var(--gold);color:#2a2200;padding:14px 26px;border-radius:14px;
+  box-shadow:0 6px 0 rgba(0,0,0,.22);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.langs{margin-top:18px;font-size:.85rem;opacity:.9}
+.langs b{background:rgba(255,255,255,.2);padding:3px 10px;border-radius:8px;margin:0 3px}
+main{max-width:640px;margin:0 auto;padding:28px 18px 8px}
+h2{font-size:1.3rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.eq{font-size:1.6rem;font-weight:800;text-align:center;margin:4px 0 14px;letter-spacing:.02em}
+.steps{list-style:none;margin:0 0 14px;padding:0;min-height:60px}
+.steps li{padding:10px 12px;border-left:5px solid var(--green);background:rgba(20,181,58,.09);
+  border-radius:0 10px 10px 0;margin-bottom:8px;animation:in .35s ease}
+.steps li.ok{border-color:var(--gold);background:rgba(252,209,22,.18);font-weight:700}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.demo .btn{width:100%;background:var(--green);color:#fff}
+.grid{display:grid;gap:12px;margin-top:8px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat .ic{font-size:1.6rem;line-height:1}
+.feat h3{margin:0 0 2px;font-size:1rem}
+.feat p{margin:0;color:var(--muted);font-size:.93rem}
+.soon{font-size:.7rem;background:var(--gold);color:#2a2200;padding:2px 8px;border-radius:99px;
+  margin-left:6px;vertical-align:middle;font-weight:700}
+section{margin-bottom:30px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 18px 30px}
+</style>
+</head>
+<body>
+<div class="flag"><span class="g"></span><span class="y"></span><span class="r"></span></div>
+
+<header class="hero">
+  <span class="logo">MATHÉMATIK-MALI AI</span>
+  <h1>Les maths, enfin <em>clairs</em> pour tous les élèves du Mali</h1>
+  <p>Des explications pas à pas, des résultats vérifiés et un accompagnement adapté à ton niveau.</p>
+  <a class="btn" href="#demo">Voir un exemple ▸</a>
+  <div class="langs"><b>Français</b><b>Bambara · bientôt</b></div>
+</header>
+
+<main>
+  <section id="demo">
+    <h2>Essaie : résoudre une équation</h2>
+    <p class="sub">Appuie sur le bouton pour avancer étape par étape.</p>
+    <div class="card demo">
+      <div class="eq">2x + 3 = 11</div>
+      <ul class="steps" id="steps"></ul>
+      <button class="btn" id="next">Étape suivante</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ce que tu vas trouver</h2>
+    <div class="grid">
+      <div class="card feat"><span class="ic">✅</span><div><h3>Calculs vérifiés</h3><p>Chaque résultat est contrôlé en remplaçant la solution dans l’équation.</p></div></div>
+      <div class="card feat"><span class="ic">🪜</span><div><h3>Explications pas à pas</h3><p>On montre chaque étape du raisonnement, pas seulement la réponse.</p></div></div>
+      <div class="card feat"><span class="ic">🗣️</span><div><h3>Français et bambara<span class="soon">bientôt</span></h3><p>Apprendre dans la langue que tu comprends le mieux.</p></div></div>
+      <div class="card feat"><span class="ic">📚</span><div><h3>Cours et exercices</h3><p>Une bibliothèque construite selon les programmes scolaires maliens.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>Projet éducatif en construction · Fait pour les élèves du Mali 🇲🇱</footer>
+
+<script>
+(function(){
+  var steps=[
+    {t:"On part de : 2x + 3 = 11"},
+    {t:"Étape 1 : on retire 3 des deux côtés → 2x = 8"},
+    {t:"Étape 2 : on divise les deux côtés par 2 → x = 4"},
+    {t:"Vérification : 2 × 4 + 3 = 11 ✔ La solution est correcte !",ok:true}
+  ];
+  var i=0, list=document.getElementById("steps"), btn=document.getElementById("next");
+  btn.addEventListener("click",function(){
+    if(i>=steps.length){ list.innerHTML=""; i=0; btn.textContent="Étape suivante"; return; }
+    var li=document.createElement("li");
+    li.textContent=steps[i].t;
+    if(steps[i].ok) li.className="ok";
+    list.appendChild(li);
+    i++;
+    if(i>=steps.length) btn.textContent="Recommencer";
+  });
+})();
+</script>
+</body>
+</html>
